@@ -202,94 +202,98 @@
     const tag = t.tagName;
     return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
   }
-  window.addEventListener(
-    'keydown',
-    (e) => {
-      if (!PC.state.playing) return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.isComposing || e.composedPath().some(isTyping)) return;
-      if (PC.state.hidden) {
-        // 隐藏时只认 H 键唤回，其余按键一律不碰
-        if (e.code === 'KeyH' && !e.repeat && PC.setHidden) PC.setHidden(false);
-        return;
-      }
-      for (const fn of keyHandlers) {
-        if (fn(e)) {
-          e.preventDefault();
-          return;
-        }
-      }
-      const keys = PC.state.keys;
-      switch (e.code) {
-        case 'KeyA':
-        case 'ArrowLeft':
-          keys.left = true;
-          break;
-        case 'KeyD':
-        case 'ArrowRight':
-          keys.right = true;
-          break;
-        case 'KeyS':
-        case 'ArrowDown':
-          keys.down = true;
-          e.preventDefault();
-          break;
-        case 'KeyW':
-        case 'ArrowUp':
-        case 'Space':
-          if (!e.repeat) PC.queueJump();
-          e.preventDefault();
-          break;
-        case 'ShiftLeft':
-        case 'ShiftRight':
-        case 'KeyK':
-          if (!e.repeat) PC.queueDash();
-          e.preventDefault();
-          break;
-        case 'KeyR':
-          if (!e.repeat) PC.respawn();
-          break;
-        case 'KeyM':
-          if (!e.repeat && PC.audio) PC.audio.toggle();
-          break;
-        case 'KeyG':
-          if (!e.repeat) PC.state.showPlatforms = !PC.state.showPlatforms;
-          break;
-        case 'KeyH':
-          if (!e.repeat && PC.setHidden) PC.setHidden(true);
-          break;
-        case 'Escape':
-          if (PC.setPlaying) PC.setPlaying(false);
-          break;
-        default:
-          return;
-      }
-    },
-    true
-  );
+  // 只在猫实际显示且不在输入时接管游戏键；隐藏时仅 H 仍然可用，其他键还给网页。
+  function shouldCaptureKey(e) {
+    if (!PC.state.playing) return false;
+    if (e.ctrlKey || e.metaKey || e.altKey) return false;
+    if (e.isComposing || e.composedPath().some(isTyping)) return false;
+    if (PC.state.hidden) return e.type === 'keydown' && e.code === 'KeyH';
+    return true;
+  }
 
-  window.addEventListener(
-    'keyup',
-    (e) => {
-      const keys = PC.state.keys;
-      switch (e.code) {
-        case 'KeyA':
-        case 'ArrowLeft':
-          keys.left = false;
-          break;
-        case 'KeyD':
-        case 'ArrowRight':
-          keys.right = false;
-          break;
-        case 'KeyS':
-        case 'ArrowDown':
-          keys.down = false;
-          break;
-        default:
-      }
-    },
-    true
-  );
+  function onKeyDown(e) {
+    if (PC.state.hidden) {
+      // 隐藏时只认 H 键唤回
+      if (e.code === 'KeyH' && !e.repeat && PC.setHidden) PC.setHidden(false);
+      return;
+    }
+    for (const fn of keyHandlers) {
+      if (fn(e)) return;
+    }
+    const keys = PC.state.keys;
+    switch (e.code) {
+      case 'KeyA':
+      case 'ArrowLeft':
+        keys.left = true;
+        break;
+      case 'KeyD':
+      case 'ArrowRight':
+        keys.right = true;
+        break;
+      case 'KeyS':
+      case 'ArrowDown':
+        keys.down = true;
+        break;
+      case 'KeyW':
+      case 'ArrowUp':
+      case 'Space':
+        if (!e.repeat) PC.queueJump();
+        break;
+      case 'ShiftLeft':
+      case 'ShiftRight':
+      case 'KeyK':
+        if (!e.repeat) PC.queueDash();
+        break;
+      case 'KeyR':
+        if (!e.repeat) PC.respawn();
+        break;
+      case 'KeyM':
+        if (!e.repeat && PC.audio) PC.audio.toggle();
+        break;
+      case 'KeyG':
+        if (!e.repeat) PC.state.showPlatforms = !PC.state.showPlatforms;
+        break;
+      case 'KeyH':
+        if (!e.repeat && PC.setHidden) PC.setHidden(true);
+        break;
+      case 'Escape':
+        if (PC.setPlaying) PC.setPlaying(false);
+        break;
+      default:
+    }
+  }
+
+  function onKeyUp(e) {
+    const keys = PC.state.keys;
+    switch (e.code) {
+      case 'KeyA':
+      case 'ArrowLeft':
+        keys.left = false;
+        break;
+      case 'KeyD':
+      case 'ArrowRight':
+        keys.right = false;
+        break;
+      case 'KeyS':
+      case 'ArrowDown':
+        keys.down = false;
+        break;
+      default:
+    }
+  }
+
+  // keyguard.js 在 document_start 注册的捕获监听器负责 preventDefault +
+  // stopImmediatePropagation；这样游戏按键不会同时暂停/快进/静音/全屏视频。
+  // 若早期门卫因旧浏览器未注入，保留同样的捕获监听作为降级路径。
+  const keyGuard = globalThis.__pixelCatKeyGuard;
+  if (keyGuard) {
+    keyGuard.shouldCapture = shouldCaptureKey;
+    keyGuard.onDown = onKeyDown;
+    keyGuard.onUp = onKeyUp;
+  } else {
+    window.addEventListener('keydown', (e) => { if (shouldCaptureKey(e)) { e.preventDefault(); e.stopImmediatePropagation(); onKeyDown(e); } }, true);
+    window.addEventListener('keyup', (e) => { if (shouldCaptureKey(e)) { e.preventDefault(); e.stopImmediatePropagation(); onKeyUp(e); } }, true);
+  }
 
   window.addEventListener('blur', () => {
     const keys = PC.state.keys;
