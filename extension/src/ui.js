@@ -64,7 +64,7 @@
 
   const hint = document.createElement('div');
   hint.id = 'pc-hint';
-hint.textContent = 'A/D 走 · W 跳(可二段) · Shift 冲刺 · S 下穿 · R 重生 · G 平台 · H 隐藏 · Esc 退出 · M 音效 · 右键尾巴看榜 ｜ PRO专属：F 小鱼干挑战 · T 换肤';
+  hint.textContent = 'A/D 走 · W 跳(可二段) · Shift 冲刺 · S 下穿 · R 重生 · G 平台 · H 隐藏 · Esc 退出 · M 音效 · 右键尾巴看榜 · 字幕/弹幕可踩 ｜ PRO专属：F 小鱼干挑战 · T 换肤';
   hint.style.cssText = [
     'position:fixed', 'left:16px', 'bottom:16px', 'padding:8px 14px',
     'font:600 12px/1.55 ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace',

@@ -46,7 +46,7 @@
     keys: { left: false, right: false, down: false },
     cat: {
       x: 0, y: 0, vx: 0, vy: 0, onGround: false, jumps: 0, facing: 1, anim: 0, drop: 0, coyote: 0,
-      dash: 0, dashCd: 0, dashDir: 1, airDash: 0
+      dash: 0, dashCd: 0, dashDir: 1, airDash: 0, support: null
     },
     trail: []
   };
@@ -101,6 +101,7 @@
     cat.anim = 0;
     cat.dash = 0;
     cat.dashCd = cat.airDash = cat.drop = cat.coyote = 0;
+    cat.support = null;
     jumpBuffer = dashBuffer = 0;
     PC.fx?.clear();
     PC.state.trail.length = 0;
@@ -132,6 +133,8 @@
     const out = [];
     const body = document.body;
     if (!body) return;
+    // 字幕 / 弹幕是逐帧移动的文字：先让媒体识别模块接管它们，普通 DOM 扫描不再记录它们的旧位置。
+    if (PC.media) PC.media.prepareScan();
     const { cat } = PC.state;
     const host = PC.ui && PC.ui.host;
     const sx = window.scrollX;
@@ -210,7 +213,7 @@
         const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
           acceptNode(n) {
             const p = n.parentElement;
-            if (!p || (host && host.contains(p))) return NodeFilter.FILTER_REJECT;
+            if (!p || (host && host.contains(p)) || (PC.media && PC.media.isManaged(p))) return NodeFilter.FILTER_REJECT;
             const tag = p.tagName;
             if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TITLE') {
               return NodeFilter.FILTER_REJECT;
@@ -242,6 +245,7 @@
         const el = els[i];
         if (el.shadowRoot && roots.length < 256) roots.push({ node: el.shadowRoot, ox, oy, doc });
         if (host && host.contains(el)) continue;
+        if (PC.media && PC.media.isManaged(el)) continue;
         const tag = (el.tagName || el.localName || '').toUpperCase();
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'BR') continue;
         const r = el.getBoundingClientRect();
@@ -282,7 +286,8 @@
     out.push({ x1: 0, x2: d.w, y: d.h, floor: true });
 
     // 和上一次的平台几何比较：页面完全静止时逐步降频，有位移/增删时立刻恢复灵敏。
-    const prev = PC.state.platforms;
+    // 动态字幕/弹幕不在退避比较里；它们的运动由 PC.media 每帧负责。
+    const prev = PC.state.platforms.filter((p) => !p.dynamic);
     let same = prev.length === out.length;
     if (same) {
       for (let i = 0; i < out.length; i++) {
@@ -297,7 +302,8 @@
     }
 
     PC.state.platforms = out;
-    PC.emit('scanned', out);
+    if (PC.media) PC.media.sync(performance.now());
+    PC.emit('scanned', PC.state.platforms);
     scanCost = performance.now() - t0;
     return same;
   };
@@ -343,6 +349,23 @@
     const dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
     if (dir && cat.dash <= 0) cat.facing = dir;
     let cx = cat.x + size.w / 2;
+
+    // ---------- 会动的字幕 / 弹幕：刷新几何，并让站在上面的猫被同一块平台带着走 ----------
+    if (PC.media) {
+      PC.media.sync(performance.now());
+      if (cat.onGround && cat.support) {
+        const support = platforms.find((p) => p.dynamic && p.id === cat.support);
+        if (!support || cx + cfg.halfWidth < support.x1 || cx - cfg.halfWidth > support.x2) {
+          // 字幕换句、弹幕飞出屏幕或被站点隐藏：脚下的路消失，猫自然落下。
+          cat.onGround = false;
+          cat.support = null;
+        } else {
+          if (support.dx) cat.x = Math.max(0, Math.min(d.w - size.w, cat.x + support.dx));
+          if (support.dy) cat.y += support.dy;
+          cx = cat.x + size.w / 2;
+        }
+      }
+    }
 
     // ---------- 冲刺 ----------
     cat.dashCd -= dt;
@@ -395,6 +418,7 @@
     if (keys.down && cat.onGround && cat.dash <= 0) {
       cat.drop = 0.22;
       cat.onGround = false;
+      cat.support = null;
       cat.y += 3;
     }
     cat.drop -= dt;
@@ -407,6 +431,7 @@
     const feet = cat.y + foot;
 
     let landed = false;
+    let landedOn = null;
     if (cat.vy >= 0) {
       let best = null;
       for (const p of platforms) {
@@ -420,6 +445,7 @@
         cat.y = best.y - foot;
         cat.vy = 0;
         landed = true;
+        landedOn = best;
         if (impact > 240) {
           PC.emit('fx:land', { x: cx, y: best.y, speed: impact, power: Math.min(1, impact / 1300) });
         }
@@ -427,11 +453,13 @@
     }
     if (landed) {
       cat.onGround = true;
+      cat.support = landedOn && landedOn.dynamic ? landedOn.id : null;
       cat.jumps = 0;
       cat.airDash = 0;
       cat.coyote = 0.09;
     } else {
       cat.onGround = false;
+      cat.support = null;
       cat.coyote -= dt;
     }
 

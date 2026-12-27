@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
   "name": "像素黑猫跑酷",
-  "version": "2.10.0",
+  "version": "2.11.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwnDd8IX6HXwJfi0YOaobdKu89klJMVMajMYLD+AeuWJA7Y3OwAi2gT1PKE2gim0vGtVNTjxcMPd1iP3QX20dfARJNTUYBe0GCaxdB8HsCA7mFgZE0NDMeGifwWe1Nkg0gIZIcAkWVsws4jbIeC3Cpk2ONzNILpKtq+x2TCYEkdXvcDk3EQmvULRwiH2DbbLmJqEGO3Aqu1gLRTfhXOWUZBkkU3528ABEPbj78dB/5916PUfKPsnOP4BL8G0PauezvdeQ3FTm1yAn+ll8ndyr+Cy5T2Avfeaq1WCU/lZSljHMrJgTJ6RjjBCmAr8TwOMbMD5oJ7s1qN5e3uS5aMFM+wIDAQAB",
   "minimum_chrome_version": "102",
   "options_page": "unlock.html",
-  "description": "一只站在浏览器里的精致像素猫：文字、边框、按钮、彩色卡片、图片和同源内嵌文档都能当落脚点。纯网页跑酷，Pro 专属三款皮肤、彩虹拖尾和小鱼干挑战；一枚口令永久有效、不限设备与激活次数。",
+  "description": "一只站在浏览器里的精致像素猫：文字、边框、按钮、卡片、图片和同源内嵌文档都能踩，还能追上视频字幕和弹幕一起飞。纯网页跑酷，Pro 专属三款皮肤、彩虹拖尾和小鱼干挑战；一枚口令永久有效、不限设备与激活次数。",
   "permissions": ["storage"],
   "action": {
     "default_title": "像素黑猫跑酷 · 打开快捷面板",
@@ -45,6 +45,7 @@
       "matches": ["<all_urls>"],
       "js": [
         "src/core.js",
+        "src/media.js",
         "src/sprite.js",
         "src/effects.js",
         "src/audio.js",
