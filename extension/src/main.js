@@ -84,6 +84,7 @@
         if (!PC.state.playing) PC.setPlaying(true);
         else PC.toggleHidden();
       }
+      if (msg.type === 'cat-update-available') PC.ui.checkUpdateNotice();
     });
   }
 
@@ -104,7 +105,7 @@
   // 切到别的标签页/最小化时停掉动画帧和扫描定时器；回来先补扫一次再继续。
   document.addEventListener('visibilitychange', () => {
     if (!PC.state.playing) {
-      if (!document.hidden) PC.ui.showOnboarding();
+      if (!document.hidden) { PC.ui.showOnboarding(); PC.ui.checkUpdateNotice(); }
       return;
     }
     if (document.hidden) {

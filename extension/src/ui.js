@@ -50,7 +50,7 @@
     style.textContent = `@keyframes flick {from{transform:rotate(-9deg)}to{transform:rotate(8deg)}}
       @media (prefers-reduced-motion:no-preference){span{animation:flick 1.8s ease-in-out infinite alternate}}
       .calm span{animation:none!important}
-      button:hover,button:focus-visible{opacity:1!important;transform:none!important}`;
+      #pc-tail:hover,#pc-tail:focus-visible{opacity:1!important;transform:none!important}`;
     shadow.appendChild(style);
   }
   syncCalm = () => button.classList.toggle('calm', PC.reducedMotion());
@@ -95,10 +95,56 @@
     'opacity:0', 'transform:translateX(6px)', 'transition:opacity .35s ease,transform .35s ease'
   ].join(';');
 
+  // 版本更新提醒：每个新版本只展示一次；本机授权与偏好由扩展 storage 原样保留。
+  const updateCard = document.createElement('div');
+  updateCard.id = 'pc-update-notice';
+  updateCard.setAttribute('role', 'status');
+  updateCard.setAttribute('aria-live', 'polite');
+  updateCard.style.cssText = [
+    'position:fixed', 'right:18px', 'bottom:64px', 'box-sizing:border-box',
+    'width:min(336px,calc(100vw - 36px))', 'padding:13px 14px 12px',
+    'font:500 12px/1.55 system-ui,-apple-system,"Microsoft YaHei",sans-serif',
+    'color:#241f33', 'background:#fff8e8', 'border:2px solid #292337', 'border-radius:13px',
+    'box-shadow:4px 5px 0 rgba(25,23,34,.3)', 'pointer-events:none', 'opacity:0',
+    'transform:translateY(10px)', 'transition:opacity .3s ease,transform .3s ease'
+  ].join(';');
+  const updateTitle = document.createElement('div');
+  updateTitle.id = 'pc-update-title';
+  updateTitle.style.cssText = 'font:800 15px/1.35 system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#211b30;margin-bottom:4px;';
+  const updateBody = document.createElement('div');
+  updateBody.id = 'pc-update-body';
+  updateBody.style.cssText = 'color:#5f5367;margin-bottom:10px;';
+  const updateActions = document.createElement('div');
+  updateActions.style.cssText = 'display:flex;align-items:center;gap:8px;';
+  const updateOpen = document.createElement('button');
+  updateOpen.type = 'button';
+  updateOpen.id = 'pc-update-open';
+  updateOpen.textContent = '看看更新了什么';
+  updateOpen.style.cssText = [
+    'appearance:none', 'border:1.5px solid #292337', 'border-radius:8px', 'padding:6px 10px',
+    'font:700 12px/1.2 system-ui,-apple-system,"Microsoft YaHei",sans-serif',
+    'color:#292337', 'background:#ffd95e', 'cursor:pointer', 'pointer-events:auto'
+  ].join(';');
+  const updateClose = document.createElement('button');
+  updateClose.type = 'button';
+  updateClose.id = 'pc-update-close';
+  updateClose.textContent = '知道啦';
+  updateClose.style.cssText = [
+    'appearance:none', 'border:0', 'border-radius:8px', 'padding:6px 8px',
+    'font:600 12px/1.2 system-ui,-apple-system,"Microsoft YaHei",sans-serif',
+    'color:#665a70', 'background:transparent', 'cursor:pointer', 'pointer-events:auto'
+  ].join(';');
+  updateActions.appendChild(updateOpen);
+  updateActions.appendChild(updateClose);
+  updateCard.appendChild(updateTitle);
+  updateCard.appendChild(updateBody);
+  updateCard.appendChild(updateActions);
+
   shadow.appendChild(canvas);
   shadow.appendChild(hint);
   shadow.appendChild(toast);
   shadow.appendChild(tip);
+  shadow.appendChild(updateCard);
   shadow.appendChild(button);
 
   const keyHandlers = [];
@@ -106,6 +152,19 @@
   let toastTimer = 0;
   let tipTimer = 0;
   let tipShown = false;
+  let updateTimer = 0;
+  let updateShown = false;
+  const hideUpdateNotice = () => {
+    clearTimeout(updateTimer);
+    updateCard.style.opacity = '0';
+    updateCard.style.transform = 'translateY(10px)';
+    updateCard.style.pointerEvents = 'none';
+  };
+  updateClose.addEventListener('click', hideUpdateNotice);
+  updateOpen.addEventListener('click', () => {
+    hideUpdateNotice();
+    if (globalThis.chrome?.runtime?.sendMessage) chrome.runtime.sendMessage({ type: 'open-license' }).catch(() => {});
+  });
 
   PC.ui = {
     host,
@@ -119,6 +178,27 @@
       PC.on('skin:change', drawTail);
       this.resize();
       this.showOnboarding();
+      this.checkUpdateNotice();
+    },
+
+    checkUpdateNotice() {
+      if (updateShown || document.hidden || !globalThis.chrome?.runtime?.sendMessage) return;
+      chrome.runtime.sendMessage({ type: 'claim-update-notice' }).then((notice) => {
+        if (!notice || !notice.to || updateShown || document.hidden) return;
+        updateShown = true;
+        // 更新横幅优先于首次使用气泡，避免两个提示叠在一起。
+        tip.style.opacity = '0';
+        tip.style.transform = 'translateX(6px)';
+        clearTimeout(tipTimer);
+        updateTitle.textContent = '喵更新啦！v' + notice.to + ' 已就绪';
+        updateBody.textContent = notice.pro
+          ? '你的 Pro 会员状态已原样保留，皮肤和本机成绩也都在。点开看看这次升级了什么。'
+          : '新版本已就绪，点开看看这次升级了什么。本机设置和已有记录会原样保留。';
+        updateCard.style.pointerEvents = 'auto';
+        updateCard.style.opacity = '1';
+        updateCard.style.transform = 'translateY(0)';
+        updateTimer = setTimeout(hideUpdateNotice, 15000);
+      }).catch(() => {});
     },
 
     resize() {
