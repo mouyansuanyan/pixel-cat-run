@@ -1,11 +1,20 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>像素黑猫跑酷 2.13.0 · 隐私说明</title><style>body{max-width:820px;margin:40px auto;padding:0 22px;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;color:#262331;background:#fffaf1}h1,h2{color:#221b34}code{background:#f0e9da;padding:2px 5px;border-radius:4px}.box{background:#fff;border:2px solid #2c2341;border-radius:14px;padding:20px 26px;margin:20px 0}a{color:#8a4c00}</style></head><body>
-<h1>像素黑猫跑酷 2.13.0 · 隐私说明</h1><p>更新日期：2026-12-28。适用范围：像素黑猫跑酷 Edge / Chrome 浏览器扩展。本版是纯浏览器扩展，不包含桌面程序或本机宿主。</p>
-<div class="box"><strong>一句话：2.13.0 纯浏览器、纯本机运行。不注册、不登录、不联网、不收集、不上传、不出售任何个人信息或浏览记录。</strong></div>
-<h2>1. 本机保存什么</h2><p>扩展仅用浏览器 <code>storage</code> 在本机保存：皮肤偏好、音效和减少动态开关、首次引导标记、小鱼干挑战成绩（默认名「黑猫」）、你粘贴的激活口令、其仅在本机的冗余副本及验证状态、版本更新提醒的已读标记。不会把这些数据发送给作者或第三方；卸载扩展或清除浏览器数据即可删除。</p>
-<h2>2. 网页处理</h2><p>仅在当前网页本地读取可见文字行、链接、按钮和边框的几何位置，用于绘制像素猫与落脚平台。为识别视频字幕和弹幕，仅在你启动游戏后于当前页面内存中读取 video 元素附近可访问的字幕、弹幕及 HTML5 TextTrack / WebVTT cue 的文字与位置，用于实时计算落脚平台；不读取音视频流内容、不截屏、不做 OCR，不保存或上传这些文字。普通网页的处理同样不采集、不保存、不上传文字内容、输入内容、密码、Cookie、浏览历史、表单数据或截图；输入框、文本域、下拉框、可编辑内容中不监听游戏按键。扩展只在你点击尾巴、工具栏按钮或快捷键后开始玩法。猫显示在屏幕上时，早期按键门卫会读取当前按键的 <code>code</code> 与修饰键状态，拦截游戏按键的 keydown/keyup，使其不暂停或控制视频、不触发网页快捷键；此信息只在本地事件处理中使用，不保存、不上传。隐藏猫、退出游戏或在输入区域打字时不拦截。</p>
-<h2>3. 权限范围</h2><p>只申请 <code>storage</code> 权限；通过内容脚本在普通网页上显示像素猫并读取布局。不申请 <code>nativeMessaging</code>、摄像头、麦克风、剪贴板读取、下载、tabs 等权限；没有原生组件、可执行文件、安装脚本、后台桌面进程或远程代码。网页内容只在浏览器页面内绘制，不触及操作系统桌面或其它应用窗口。浏览器自动更新时，扩展用本地版本记录生成本机更新提醒并给工具栏图标加「新」角标，不向任何服务器查询或上报。</p>
-<h2>4. 激活与购买</h2><p>2.13.0 的 CAT2- 全权限口令由内置 ECDSA 公钥离线验签，不访问授权服务器，不绑定设备。付款发生在第三方平台爱发电（ifdian.net）；扩展不接收或保存银行卡、支付账户、邮箱或手机号。付款与激活码投递适用爱发电及作者的商品说明；请勿公开分享口令。</p>
-<h2>5. 第三方与变更</h2><p>本版无广告 SDK、无分析统计、无远程脚本、无云端排行榜或自动更新上传。若未来版本改变数据处理方式，会在发布前更新本说明并明示。</p>
-<p><a href="https://ifdian.net/item/6acb250c015811f2862752540083324c">像素黑猫跑酷 · 支持作者（爱发电）</a></p>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>像素黑猫跑酷 2.14.0 · 隐私说明</title><style>body{max-width:820px;margin:40px auto;padding:0 22px;font:16px/1.8 system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#242033;background:#fffaf2}h1{line-height:1.3}h2{margin-top:30px;border-bottom:1px solid #e7dac1;padding-bottom:6px}code{background:#f4ead7;padding:2px 6px;border-radius:5px}.box{background:#fff0bd;border:2px solid #e2bd52;border-radius:12px;padding:16px 20px;margin:18px 0}a{color:#7a4c00}footer{margin-top:38px;color:#766b5b;font-size:14px}</style></head><body>
+<h1>像素黑猫跑酷 2.14.0 · 隐私说明</h1>
+<p>更新日期：2026-12-29。适用范围：像素黑猫跑酷 Edge / Chrome 浏览器扩展。本版全部功能免费，是纯浏览器扩展，不包含桌面程序、本机宿主或付款系统。</p>
+<div class="box"><strong>一句话：全部免费、纯本机运行。不注册、不登录、不联网、不收集、不上传、不出售任何个人信息或浏览记录。</strong></div>
+<h2>1. 扩展会读取什么</h2>
+<p>只有在你主动点击猫尾巴或工具栏图标开始跑酷后，扩展才读取当前网页中用于形成落脚点的可见界面信息：文字行的位置、元素边框/按钮/卡片/图片等布局、可读取的网页字幕与 DOM 弹幕的坐标。它们仅在浏览器内存里用于游戏碰撞和绘制，不会记录成浏览历史，也不会发送到任何服务器。没有截屏、OCR、摄像头、麦克风或键盘记录。</p>
+<h2>2. 本机保存什么</h2>
+<p>扩展仅用浏览器 <code>storage.local</code> 在本机保存：默认皮肤、音效和减少动态开关、新手引导标记、小鱼干挑战本机成绩与昵称、更新提醒已读状态和最近版本号。它们不会离开你的浏览器；在扩展设置里可清空成绩与关闭音效/动态效果，卸载扩展或清除浏览器数据可删除全部本地数据。</p>
+<h2>3. 不联网，没有账号或付费</h2>
+<p>2.14.0 的 manifest 只申请 <code>storage</code> 权限，不含网络请求、分析 SDK、广告、支付接口或授权服务器。无需注册账号、无需付款、无需口令，也没有会员等级。所有皮肤、彩虹拖尾、小鱼干挑战、音效与减少动态对所有用户直接开放。</p>
+<h2>4. 从旧付费版升级</h2>
+<p>旧版可能在本机保存过的激活口令及备份，是为了让老用户升级时数据不被误删而保留的静态文本。2.14.0 不再读取、验证或依赖这些值，它们不控制任何功能；新版也没有购买入口或兑换入口。你可以随时通过清除扩展数据删除它们，不会影响完整功能。</p>
+<h2>5. GitHub Star 是可选支持</h2>
+<p>快捷面板和猫咪护照里的「GitHub Star」只是普通链接，只有你主动点击才会在新标签页打开 https://github.com/mouyansuanyan/pixel-cat-run 。扩展不会自动访问 GitHub，不读取你的 GitHub 账号、是否点过 Star 或任何社交信息。Star 不会也不需要用来越狱或解锁功能，因为所有功能已经免费；不点 Star 完全不影响使用。</p>
+<h2>6. 第三方与联系</h2>
+<p>扩展不嵌入第三方统计或广告；GitHub 仅在你主动点击链接后适用其自身隐私政策。付款商品已下架，扩展不收集或处理银行卡、支付账户、邮箱、手机号。如此前误付款，请通过原收款平台联系作者退款。</p>
+<p><a href="https://github.com/mouyansuanyan/pixel-cat-run">查看源码与 GitHub 仓库</a></p>
+<footer>像素黑猫跑酷 v2.14.0 · 所有玩法永久免费 · 文档随扩展一同提供</footer>
 </body></html>
