@@ -6,164 +6,94 @@
 <meta name="color-scheme" content="dark">
 <title>像素黑猫跑酷 · 猫咪护照</title>
 <style>
-  :root{--bg:#15131f;--card:#211e30;--card2:#28243a;--line:#39344e;--ink:#f8f2e7;--muted:#b9b3ca;--gold:#ffd86b;--gold-deep:#f5b942;--pink:#ff8fa3;--mint:#7ee0b8;--radius:20px}
+  :root{--bg:#11101a;--panel:#1e1b2d;--line:#3e3854;--ink:#f8f2e7;--muted:#c3bad4;--gold:#ffd86b;--mint:#7ee0b8;--rose:#ff9b9b}
   *{box-sizing:border-box}
-  html{min-width:300px}
-  body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:
-    radial-gradient(900px 500px at 88% -8%,rgba(255,216,107,.13),transparent 65%),
-    radial-gradient(700px 420px at -5% 22%,rgba(255,143,163,.10),transparent 65%),
-    var(--bg)}
-  .wrap{width:min(94%,1000px);margin:0 auto;padding:38px 0 32px}
-  .hero{display:flex;gap:22px;align-items:flex-start;position:relative;padding:8px 2px 18px}
-  .logo{flex:0 0 auto;width:96px;height:96px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(145deg,#302b46,#1c1929);border:1px solid #49425f;box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)}
-  .logo img{width:72px;height:72px;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
-  .hero-copy{flex:1;min-width:0}
-  .eyebrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;font-weight:800;letter-spacing:.17em;color:var(--gold);text-transform:uppercase}
-  .eyebrow .ver{padding:1px 8px;border-radius:999px;border:1px solid rgba(255,216,107,.35);background:rgba(255,216,107,.08);letter-spacing:.05em;color:#ffe7ab}
-  h1{margin:7px 0 8px;font-size:clamp(27px,4vw,40px);line-height:1.2;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
-  h1 em{font-style:normal;color:var(--gold)}
-  .lede{margin:0;max-width:650px;color:var(--muted);font-size:14.5px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-  .chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 11px;border:1px solid #49425f;border-radius:999px;background:rgba(33,30,48,.72);font-size:12.5px;color:#e9e3f2;overflow-wrap:anywhere}
-  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:#7f7895;flex:0 0 auto}
-  .chip.accent{border-color:rgba(255,216,107,.4);color:#ffe6a3}
-  .chip.accent::before{background:var(--gold)}
-  .chip.accent.free{color:#d6d0e4;border-color:#49425f}
-  .chip.accent.free::before{background:#8f88a5}
-  .chip.accent.unlocked{color:#c8f7df;border-color:rgba(126,224,184,.42)}
-  .chip.accent.unlocked::before{background:var(--mint);box-shadow:0 0 8px rgba(126,224,184,.8)}
-  #status{display:block;min-height:26px;margin:0 2px 10px;color:var(--gold);font-size:13px;font-weight:600}
-  #status:empty{display:none}
-  .card{position:relative;padding:23px 24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(42,38,60,.78),rgba(31,28,46,.92));box-shadow:0 12px 30px rgba(0,0,0,.13)}
-  .card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-  .num{display:inline-grid;place-items:center;min-width:31px;height:24px;padding:0 6px;border-radius:7px;background:rgba(255,216,107,.11);border:1px solid rgba(255,216,107,.27);font:800 11px/1 ui-monospace,Consolas,monospace;color:var(--gold);letter-spacing:.05em}
-  h2{font-size:18px;line-height:1.35;margin:0;letter-spacing:.01em}
-  h3{font-size:13px;margin:0 0 7px;color:var(--gold);letter-spacing:.04em}
-  p{margin:7px 0 11px;color:var(--muted)}
-  b,strong{color:var(--ink)}
-  .guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:24px;align-items:center;margin-bottom:16px}
-  .guide .how{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
-  .guide .how .paw{font-size:21px;line-height:1.3}
-  .keys{display:flex;flex-wrap:wrap;gap:8px 9px;align-content:center}
-  .key{display:inline-flex;align-items:center;gap:5px;padding:5px 9px 5px 6px;border:1px solid #49425f;border-radius:9px;background:rgba(21,19,31,.56);font-size:12.5px;color:#ebe5f4;white-space:nowrap}
-  .key.pro{border-color:rgba(255,216,107,.3)}
-  .guide .feel{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding-top:15px;border-top:1px solid rgba(255,255,255,.08)}
-  .feel-copy{flex:1 1 320px;min-width:0}
-  .feel-copy h3{margin-bottom:2px}
-  .feel-copy .fine{margin-top:0}
-  .toggles{display:flex;gap:9px;flex-wrap:wrap}
-  .switch{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 11px 6px 8px;border:1px solid #49425f;border-radius:10px;background:rgba(21,19,31,.56);color:#ebe5f4;font-size:12.5px;cursor:pointer;user-select:none}
-  .switch:hover{border-color:#6b6386}
-  .switch input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
-  .switch .track{position:relative;flex:0 0 auto;width:30px;height:18px;border-radius:999px;background:#4b4661;transition:background .16s ease}
-  .switch .track::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#f5efe2;transition:transform .16s ease}
-  .switch input:checked+.track{background:var(--gold)}
-  .switch input:checked+.track::after{transform:translateX(12px);background:#2a2233}
-  .switch input:focus-visible+.track{outline:3px solid #7ad9ff;outline-offset:3px}
-  .switch:has(input:focus-visible){outline:3px solid #7ad9ff;outline-offset:3px}
-  .switch kbd{min-width:20px;padding:2px 5px}
-  kbd{display:inline-block;min-width:23px;text-align:center;padding:2px 6px;border-radius:5px;background:#f5efe2;color:#252134;font:700 11px/1.3 ui-monospace,Consolas,monospace;box-shadow:0 2px 0 #b9af9e}
-  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
-  .actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:39px;padding:8px 15px;border-radius:11px;border:1px solid #514a69;background:#2d2940;color:#f4eefc;font:600 13.5px/1.4 system-ui,-apple-system,"Microsoft YaHei",sans-serif;cursor:pointer;text-decoration:none;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
-  .btn:hover{background:#37314f;transform:translateY(-1px)}
-  .btn:active{transform:translateY(0)}
-  .btn.ghost{background:transparent;border-color:#443e59;color:#d9d2e9}
-  .btn.ghost:hover{background:rgba(255,255,255,.06)}
-  .btn.gold{background:linear-gradient(180deg,#ffe391,#ffd05a);border-color:#ffe8a1;color:#2a2233;box-shadow:0 6px 18px rgba(255,200,80,.16)}
-  .btn.gold:hover{background:linear-gradient(180deg,#ffe9a7,#ffd76c);box-shadow:0 8px 22px rgba(255,200,80,.24)}
-  .btn.big{min-height:44px;padding:10px 19px;font-size:14.5px}
-  .hero .refresh{position:absolute;right:2px;top:10px;min-height:31px;padding:4px 11px;font-size:12px;border-radius:9px}
-  .field-row{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap;margin-top:6px}
-  .skin-stage{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:12px 0 10px;padding:10px 12px 8px;background:radial-gradient(ellipse at 50% 90%,#3a3654 0%,#211d32 70%);border:1px solid #3f3957;border-radius:12px}
-  .skin-stage img{width:60px;height:72px;object-fit:contain;image-rendering:pixelated;opacity:.28;filter:saturate(.35);transform:translateY(2px) scale(.9);transition:opacity .18s,filter .18s,transform .18s}
-  .skin-stage img.active{opacity:1;filter:none;transform:translateY(-1px) scale(1.08)}
-  select{flex:1;min-width:150px;appearance:none;background:#191627 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffd86b' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 13px center;color:#f8f2e7;border:1px solid #514a69;border-radius:11px;padding:9px 36px 9px 12px;font:inherit;font-size:13.5px;cursor:pointer}
-  label{display:block;font-size:12px;color:#d2cbe3;margin-top:10px}
-  .fine,.foot{font-size:12px;line-height:1.65;color:#a9a1bd;margin:11px 0 0}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-  .card.pro{border-color:rgba(255,216,107,.58);background:
-    radial-gradient(500px 220px at 96% -5%,rgba(255,216,107,.15),transparent 72%),
-    linear-gradient(165deg,#2b2740 0%,#221e33 56%,#252036 100%);
-    box-shadow:0 18px 46px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,240,192,.08);margin-bottom:16px}
-  .card.pro .num{background:rgba(255,216,107,.18);border-color:rgba(255,216,107,.44);color:#ffe8a1}
-  .pricebar{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin:5px 0 16px}
-  .price{font-size:40px;line-height:1;font-weight:850;color:var(--gold);letter-spacing:-.03em}
-  .price small{font-size:19px;font-weight:700;margin-right:1px}
-  .price-note{font-size:12.5px;color:#e6ddca;padding:3px 9px;border:1px solid rgba(255,216,107,.27);border-radius:999px;background:rgba(255,216,107,.07)}
-  .perks{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;margin:0 0 20px}
-  .perks li{padding:12px 13px;border:1px solid rgba(255,216,107,.18);border-radius:13px;background:rgba(21,19,31,.38)}
-  .perks b{display:block;font-size:13.5px;color:#fff3d5;margin-bottom:2px}
-  .perks span{display:block;font-size:12px;line-height:1.6;color:#bdb5cf}
-  .steps{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:0}
-  .steps li{position:relative;padding-left:31px}
-  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#ffd86b;color:#282035;font:800 11px/1 ui-monospace,Consolas,monospace}
-  .steps b{display:block;font-size:13px;color:#fff3d5;margin-bottom:1px}
-  .steps span{display:block;font-size:12.5px;line-height:1.65;color:#c5bdd5}
-  .pro .actions{margin-top:17px;gap:10px}
-  .pro .foot{max-width:760px;color:#b0a7c3}
-  .board-head{display:flex;justify-content:space-between;gap:13px;align-items:flex-start}
-  .leaders{list-style:none;counter-reset:rank;margin:10px 0 0;padding:0;display:grid;gap:5px}
-  .leaders li{display:flex;justify-content:space-between;gap:12px;padding:7px 11px;border-radius:9px;background:rgba(21,19,31,.4);font-size:13px;color:#e6dff1}
-  .leaders li::before{counter-increment:rank;content:counter(rank);flex:0 0 22px;color:var(--gold);font:700 12px/1.7 ui-monospace,Consolas,monospace}
-  .leaders li .who{flex:1;min-width:0;overflow-wrap:anywhere}
-  .leaders li .ms{color:#ffe3a1;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .leaders li.empty{justify-content:flex-start;color:#a9a1bd}
-  .leaders li.empty::before{content:"·";color:#8f88a5}
-  .legacy{margin-top:16px;padding:0}
-  .legacy details{padding:16px 22px}
-  .legacy summary{cursor:pointer;font-size:13px;font-weight:650;color:#d7cfe6;list-style-position:inside}
-  .legacy summary:hover{color:#fff}
-  .legacy .legacy-body{padding:12px 0 2px}
-  .legacy input{display:block;width:100%;margin:7px 0;padding:9px 11px;border:1px solid #514a69;border-radius:10px;background:#191627;color:#f8f2e7;font:13px/1.5 ui-monospace,Consolas,monospace}
-  .legacy input::placeholder{color:#807894}
-  .legacy input[readonly]{color:#a9a1bd;font-size:11.5px}
-  .pass-input{display:block;width:100%;margin:8px 0;padding:11px 12px;border:1px solid #514a69;border-radius:10px;background:#191627;color:#f8f2e7;font:13px/1.5 ui-monospace,Consolas,monospace;word-break:break-all}
-  .pass-input::placeholder{color:#807894}
-  footer{margin-top:21px;text-align:center;color:#8d85a3;font-size:11.5px;letter-spacing:.01em}
- /* 2.13.0：加入升级提醒；Pro 口令双份本机存储，升级不清授权。 */
-  .tier-overview{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:0 0 17px}
-  .tier-box{position:relative;padding:15px 17px;border-radius:17px;border:1px solid var(--line);background:rgba(31,28,46,.75)}
-  .tier-box b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:3px}
-  .tier-box span{display:block;font-size:12px;line-height:1.65;color:#c8c0d8}
-  .tier-box.free{border-color:rgba(126,224,184,.35);background:linear-gradient(150deg,rgba(126,224,184,.10),rgba(31,28,46,.78))}
-  .tier-box.free b{color:#b9f4dc}
-  .tier-box.pro{border-color:rgba(255,216,107,.6);background:radial-gradient(260px 110px at 96% -15%,rgba(255,216,107,.19),transparent 75%),linear-gradient(150deg,rgba(255,216,107,.09),rgba(40,30,51,.88));box-shadow:0 8px 26px rgba(255,201,79,.08)}
-  .tier-box.pro b{color:#ffe28d}
-  .tier-flag{display:inline-block;padding:2px 7px;border-radius:6px;font:850 10px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.08em}
-  .tier-flag.free{color:#0e3429;background:#8de7c4}
-  .tier-flag.pro{color:#352510;background:linear-gradient(180deg,#ffe797,#ffd15a);box-shadow:0 2px 8px rgba(255,209,90,.22)}
-  .zone-divider{display:flex;align-items:center;gap:13px;margin:25px 0 15px;color:#ffe4a0;font-weight:800}
-  .zone-divider::before,.zone-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(255,216,107,.55),transparent)}
-  .zone-divider .zone-title{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:16px;letter-spacing:.02em}
-  .zone-divider small{display:block;font-weight:500;font-size:11.5px;color:#bdb3ce;letter-spacing:0;white-space:normal;margin-top:2px}
-  .pro-zone{position:relative;padding:16px 16px 2px;border-radius:25px;border:1px solid rgba(255,216,107,.36);background:linear-gradient(180deg,rgba(111,77,26,.19),rgba(48,35,63,.30) 22%,rgba(27,23,40,.13));box-shadow:inset 0 1px 0 rgba(255,236,184,.08)}
-  .pro-zone>.card{margin-bottom:16px}
-  .guide{border-color:rgba(126,224,184,.24)}
-  .guide .num{color:#a7f0d5;border-color:rgba(126,224,184,.32);background:rgba(126,224,184,.1)}
-  .key .pro-mini{margin-left:1px;padding:1px 4px;border-radius:4px;background:#ffd86b;color:#382816;font:850 9px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.05em}
-  .tier-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font:800 10.5px/1.55 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:.04em;white-space:nowrap}
-  .tier-pill.pro{color:#3b2812;background:linear-gradient(180deg,#ffe898,#ffd361);border:1px solid #fff1bc}
-  .tier-pill.free{color:#0f342b;background:#8be6c2;border:1px solid #b6f5df}
-  .perks li{position:relative}
-  .perks .pro-mark{margin-right:5px;color:#ffd86b;font:800 10px/1.5 ui-monospace,Consolas,monospace}
-  .skin-stage .skin-item{position:relative;display:inline-flex}
-  .skin-lock{position:absolute;right:-3px;top:-3px;padding:1px 4px;border-radius:5px;background:#ffd86b;color:#362611;font:850 8px/1.5 ui-monospace,Consolas,monospace}
-  #proTitle{scroll-margin-top:18px}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);font:14px/1.75 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:radial-gradient(900px 430px at 90% -10%,rgba(255,208,91,.13),transparent 65%),radial-gradient(800px 500px at 0% 35%,rgba(119,190,255,.09),transparent 70%),radial-gradient(700px 420px at 95% 90%,rgba(126,224,184,.07),transparent 70%),var(--bg)}
+  .wrap{max-width:980px;margin:0 auto;padding:36px 22px 30px}
+  .hero{display:flex;align-items:center;gap:19px;margin-bottom:18px;flex-wrap:wrap}
+  .logo{width:86px;height:86px;display:grid;place-items:center;border-radius:22px;border:1px solid #51486d;background:linear-gradient(145deg,#302b46,#191725);box-shadow:0 10px 32px rgba(0,0,0,.26)}
+  .hero-copy{flex:1;min-width:250px}
+  .eyebrow{font:800 11px/1.5 ui-monospace,Consolas,monospace;color:#ffcf6e;letter-spacing:.19em}
+  .ver{margin-left:5px;padding:2px 7px;border:1px solid #6e5c3e;border-radius:999px;background:#ffd86b12;color:#ffe5a6;letter-spacing:.06em}
+  h1{margin:5px 0 4px;font-size:clamp(30px,4.7vw,48px);line-height:1.16;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:#ffd86b}
+  .lede{margin:7px 0 9px;color:var(--muted);max-width:690px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:#211d30cc;color:#d7cfe8;font-size:12px}
+  .chip.accent{color:#d8ffee;border-color:rgba(126,224,184,.42);background:rgba(126,224,184,.09)}
+  .btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:8px 14px;border:1px solid #514a69;border-radius:10px;background:#29243a;color:#f4eefc;font:700 13px/1.3 system-ui,-apple-system,"Microsoft YaHei",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+  .btn:hover{border-color:#8175a8;background:#342e49;transform:translateY(-1px)}
+  .btn.gold{border-color:#ffe9a5;background:linear-gradient(180deg,#ffe697,#ffd25d);color:#2d2235;box-shadow:0 7px 20px rgba(255,200,80,.14)}
+  .btn.gold:hover{background:linear-gradient(180deg,#ffedb3,#ffdc7a)}
+  .btn.ghost{background:transparent;color:#e7def5}
+  .btn.star{border-color:rgba(255,216,107,.43);color:#ffe6a0;background:rgba(255,216,107,.06)}
+  .hero .refresh{margin-left:auto}
+  output{display:block;min-height:1.7em;color:#9ef1d0;font-size:12.5px;margin-bottom:10px}
+  .announce{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px;border:1px solid rgba(126,224,184,.4);border-radius:16px;background:linear-gradient(130deg,rgba(126,224,184,.13),rgba(35,30,54,.75));color:#d9ffee}
+  .announce b{font-size:15px;color:#fff2c9}
+  .announce span{flex:1;min-width:220px;color:#c9c4d9;font-size:12.5px}
+  .card{position:relative;padding:23px 25px;margin-bottom:15px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(38,34,54,.95),rgba(24,21,38,.96));box-shadow:0 14px 42px rgba(0,0,0,.18)}
+  .card-top{display:flex;align-items:center;gap:9px;margin-bottom:8px;flex-wrap:wrap}
+  .num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;padding:2px 6px;border:1px solid #62547e;border-radius:8px;background:#181525;color:#ffd86b;font:800 11px/1.65 ui-monospace,Consolas,monospace;letter-spacing:.06em}
+  h2{font-size:19px;line-height:1.35;margin:0}
+  h3{font-size:14px;margin:0 0 3px}
+  p{margin:6px 0}
+  .fine{font-size:12.3px;color:var(--muted);line-height:1.72}
+  .pill{margin-left:auto;padding:2px 8px;border:1px solid rgba(126,224,184,.4);border-radius:999px;color:#b7f4de;background:rgba(126,224,184,.08);font-size:11px;font-weight:750}
+  .guide-top{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:center}
+  .guide-art{width:100%;height:auto;display:block;border-radius:16px;border:1px solid #4a4263;background:#141220}
+  .keys{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .key{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #423b57;border-radius:9px;background:#171523;color:#d4cce4;font-size:11.5px;white-space:nowrap}
+  kbd{display:inline-block;min-width:22px;padding:1px 5px;border:1px solid #423a59;border-bottom-width:2px;border-radius:5px;background:#29243b;color:#f3ecff;text-align:center;font:700 10.5px/1.55 ui-monospace,Consolas,monospace}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:12px}
+  .feature{padding:13px 14px;border:1px solid #3d3652;border-radius:14px;background:rgba(17,15,28,.42)}
+  .feature b{display:flex;align-items:center;gap:7px;font-size:13px;color:#fff2cf;margin-bottom:3px}
+  .feature .ico{font-size:16px}
+  .feature span{display:block;font-size:12px;color:var(--muted);line-height:1.65}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .skin-stage{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:11px 0}
+  .skin-item{display:flex;align-items:center;justify-content:center;padding:9px 4px;border:1px solid #3e3854;border-radius:12px;background:#151321;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+  .skin-item:hover{transform:translateY(-2px);border-color:#73658e}
+  .skin-item.active{border-color:#ffd86b;background:rgba(255,216,107,.09);box-shadow:0 0 0 1px #ffd86b55}
+  .skin-item img{width:51px;height:51px;image-rendering:pixelated}
+  label{display:block;font-size:12px;color:#d4cbe4;margin:9px 0 5px;font-weight:650}
+  select,input[type=text]{padding:9px 11px;border:1px solid #514a69;border-radius:9px;background:#171524;color:#f7f0ff;font:13px/1.4 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+  select:focus,input:focus{outline:3px solid #7ad9ff;outline-offset:2px}
+  .field-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .field-row select{flex:1;min-width:130px}
+  .toggles{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .switch{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 11px;border:1px solid #423b57;border-radius:11px;background:#171523;cursor:pointer;font-weight:600;color:#e2daef}
+  .switch input{appearance:none;width:32px;height:18px;border-radius:999px;background:#514a69;position:relative;transition:background .15s ease;cursor:pointer;margin:0}
+  .switch input::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#d8d0e7;transition:transform .15s ease}
+  .switch input:checked{background:#75dab5}
+  .switch input:checked::after{transform:translateX(14px);background:#10291f}
+  .leaders{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:6px}
+  .leaders li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border:1px solid #3a334e;border-radius:10px;background:#171522;font-size:13px}
+  .leaders li.empty{justify-content:center;color:#a59dbb;font-size:12px}
+  .leaders .who{font-weight:700}
+  .leaders .ms{font:800 12.5px/1.4 ui-monospace,Consolas,monospace;color:#84edd0}
+  .star-box{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-color:rgba(255,216,107,.3);background:radial-gradient(350px 180px at 0 0,rgba(255,216,107,.09),transparent 78%),linear-gradient(155deg,rgba(38,34,54,.95),rgba(24,21,38,.96))}
+  .star-box .star-copy{flex:1;min-width:240px}
+  .star-box .actions{display:flex;gap:8px;flex-wrap:wrap}
+  details{margin-top:4px}
+  summary{cursor:pointer;color:#cfc5df;font-size:12px;font-weight:650}
+  footer{margin-top:22px;text-align:center;color:#8d85a3;font-size:11.5px}
+  .toast{position:fixed;right:20px;bottom:20px;padding:9px 13px;border-radius:10px;border:1px solid #ffe8a1;background:#ffd86b;color:#2d2235;font-weight:750;box-shadow:0 8px 28px rgba(0,0,0,.3);transition:opacity .2s ease}
   button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7ad9ff;outline-offset:3px}
-  @media (max-width:720px){.wrap{padding-top:24px}.hero{gap:15px}.logo{width:76px;height:76px;border-radius:19px}.logo img{width:56px;height:56px}.hero .refresh{position:static;margin-top:10px}.hero{flex-wrap:wrap}.guide,.cols,.tier-overview{grid-template-columns:1fr}.guide{gap:12px}.perks,.steps{grid-template-columns:1fr}.perks{gap:7px}.steps{gap:13px}.card{padding:20px 18px}.board-head{display:block}.pro-zone{padding:12px 10px 1px}.zone-divider .zone-title{white-space:normal}}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:760px){.guide-top,.cols{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.hero .refresh{margin-left:0}.wrap{padding:24px 15px}.card{padding:19px 17px}.logo{width:74px;height:74px}.logo img{width:56px;height:56px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="logo"><img src="icons/icon128.png" width="72" height="72" alt="像素黑猫"></div>
+    <div class="logo"><img src="icons/icon128.png" width="68" height="68" alt="像素黑猫"></div>
     <div class="hero-copy">
- <div class="eyebrow">PIXEL CAT <span>·</span> 猫咪护照 <span class="ver" id="ver">v2.13.0</span></div>
+      <div class="eyebrow">PIXEL CAT <span>·</span> 猫咪护照 <span class="ver" id="ver">v2.14.0</span></div>
       <h1>把网页，变成猫的<em>游乐场。</em></h1>
-      <p class="lede">文字是落脚点，边框是跳台。一本属于你自己的像素猫咪护照：不注册、不登录，成绩和授权都只留在这台电脑。</p>
-      <div class="chips"><span class="chip" id="me">纯本机 · 无需账号</span><span class="chip accent" id="pro">检查权益中…</span></div>
+      <p class="lede">一只住在浏览器里的像素猫。文字、边框和会动的字幕都是它的落脚点；所有装扮和玩法全部免费，打开网页就能一起跑。</p>
+      <div class="chips"><span class="chip" id="me">纯本机 · 无需账号</span><span class="chip accent" id="freeBadge">全部玩法永久免费 · 无内购无会员</span></div>
     </div>
     <button id="refresh" class="btn ghost refresh" type="button">刷新状态</button>
   </header>
@@ -171,122 +101,95 @@
   <output role="status" id="status" aria-live="polite"></output>
 
   <main>
-    <div class="tier-overview" aria-label="免费版与 Pro 版权限对照">
-      <div class="tier-box free" id="freeOverview"><b><span class="tier-flag free">FREE</span> 免费版 · 打开网页就能玩</b><span>文字与边框跑酷、左右走、二段跳、冲刺、下穿；基础黑猫、本机音效与减少动态。</span></div>
-      <div class="tier-box pro" id="proOverview"><b><span class="tier-flag pro">PRO</span> Pro 专属 · ¥1.00 一次买断</b><span>橘猫 / 白猫 / 奶牛猫、彩虹拖尾、小鱼干挑战与本机个人榜，全部在浏览器里玩。</span></div>
+    <div class="announce">
+      <b>🎉 现在是完全免费版</b>
+      <span>四款猫咪皮肤、彩虹拖尾、小鱼干挑战，以及音效、减少动态和本机个人榜，全部直接开放，不需要解锁。</span>
     </div>
-    <section class="card guide" aria-labelledby="how-title">
-      <div>
-        <div class="card-top"><span class="num">01</span><h2 id="how-title">免费版 · 在任意网页开始跑酷</h2><span class="tier-pill free">FREE 可玩</span></div>
-        <div class="how"><span class="paw" aria-hidden="true">🐾</span><p>点网页右下角的<b>像素猫尾巴</b>，或点击浏览器工具栏的扩展图标。小猫会踩在你的文字、卡片边框和分割线上，还能站上<b>视频字幕和弹幕</b>。</p></div>
-        <p class="fine"><b>试试在视频上开猫：</b>可读取的网页字幕、普通弹幕和飘字会逐帧跟随，飞过的弹幕还能载着猫横向移动；HTML5 原生 WebVTT 字幕按播放器位置估算落脚线。已烧录进视频画面的硬字幕、Canvas/WebGL 自绘且不提供文字节点的弹幕无法识别（不使用截屏或 OCR）。</p>
-        <p class="fine"><b>看视频时放心玩：</b>猫显示在屏幕上后，游戏用到的按键会由扩展优先接管，不再传给网页播放器：空格不会暂停/播放，方向键和 K 不快进/后退，M 不静音，F 不全屏或切网页全屏。按 H 隐藏猫或 Esc 退出后，键盘立刻还给网页；在输入框、文本域或可编辑文本里打字时也不会抢键（Ctrl / Alt / Windows 组合键照常交给浏览器）。</p>
-        <p class="fine">不会打扰网页输入：在输入框里打字不会触发按键，Esc 随时退出。首次安装还会有一个小气泡为你指路；遇到纯图片或画布页面没多少落脚点时，也会提醒你换一个文字更多的网页。</p>
-      </div>
-      <div class="keys" aria-label="操作提示">
-        <span class="key"><kbd>A</kbd><kbd>D</kbd> 左右走</span>
-        <span class="key"><kbd>W</kbd> 跳跃 / 二段跳</span>
-        <span class="key"><kbd>Shift</kbd> 冲刺</span>
-        <span class="key"><kbd>S</kbd> 下穿平台</span>
-        <span class="key"><kbd>R</kbd> 重生</span>
-        <span class="key"><kbd>G</kbd> 显示平台</span>
-        <span class="key"><kbd>H</kbd> 隐藏 / 唤回</span>
-        <span class="key"><kbd>Esc</kbd> 退出</span>
-        <span class="key"><kbd>M</kbd> 音效开关</span>
-        <span class="key">右键尾巴看本机记录</span>
-      </div>
-      <div class="feel">
-        <div class="feel-copy">
-          <h3>给猫猫调个手感</h3>
-          <p class="fine">音效默认关闭；开启后只播放本机合成的复古小音符，不下载素材。减少动态会收起拖尾、残影、粒子和尾巴摆动，不影响操作。</p>
+
+    <section class="card" aria-labelledby="start-title">
+      <div class="card-top"><span class="num">01</span><h2 id="start-title">在任意网页，带着猫一起跑</h2><span class="pill">全部免费</span></div>
+      <div class="guide-top">
+        <div>
+          <p>点击网页右下角的<b>像素猫尾巴</b>或浏览器工具栏的像素猫图标开始。猫会踩在页面可读的文字行、按钮、卡片边框、图片和同源内嵌文档上，也能跟随视频字幕和网页弹幕一起移动。</p>
+          <p class="fine">看视频时游戏按键只控制猫，空格、方向键等不会传给播放器；按 H 隐藏或 Esc 退出后立即还给网页，输入框打字时不会抢键。不会截屏，不上传网页内容。</p>
+          <div class="keys" aria-label="操作提示">
+            <span class="key"><kbd>A</kbd><kbd>D</kbd> 左右走</span><span class="key"><kbd>W</kbd> 跳 / 二段跳</span><span class="key"><kbd>Shift</kbd> 冲刺</span><span class="key"><kbd>S</kbd> 下穿</span><span class="key"><kbd>R</kbd> 重生</span><span class="key"><kbd>G</kbd> 显示平台</span><span class="key"><kbd>H</kbd> 隐藏 / 唤回</span><span class="key"><kbd>Esc</kbd> 退出</span><span class="key"><kbd>M</kbd> 音效开关</span><span class="key"><kbd>T</kbd> 换肤</span><span class="key"><kbd>F</kbd> 小鱼干挑战</span><span class="key">右键尾巴看本机记录</span>
+          </div>
         </div>
-      <div class="toggles" aria-label="猫猫手感设置">
+        <img class="guide-art" src="screenshots/02-playing.png" alt="像素橘猫在网页文字上奔跑">
+      </div>
+      <div class="feature-grid">
+        <div class="feature"><b><span class="ico">🐈</span>造型衣柜</b><span>经典黑猫、元气橘猫、雪白猫、奶牛猫，四款全部可用。游戏里按 T 立即切换，也可以把喜欢的设为默认。</span></div>
+        <div class="feature"><b><span class="ico">🌈</span>彩虹拖尾</b><span>每次奔跑都留下一串彩色像素；喜欢安静可以打开「减少动态」收起拖尾和粒子，不影响操作。</span></div>
+        <div class="feature"><b><span class="ico">🐟</span>小鱼干挑战</b><span>按 F 在可达位置生成五根小鱼干，连吃有连击提示，刷新只保存在这台设备上的个人纪录。</span></div>
+        <div class="feature"><b><span class="ico">🎵</span>本机复古音效</b><span>默认静音，按 M 或在下面开启；只播放本机合成的像素小音符，不下载素材、不需要联网。</span></div>
+        <div class="feature"><b><span class="ico">🎬</span>字幕与弹幕落脚点</b><span>可读的网页字幕、普通 DOM 弹幕和原生 WebVTT 字幕可跟踪；已烧录的硬字幕和无文字节点的画布弹幕无法识别。</span></div>
+        <div class="feature"><b><span class="ico">📊</span>我的个人榜</b><span>小鱼干成绩只留在当前浏览器，不联网、不上传、不公开；同名只记录最快的一次。</span></div>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="card" aria-labelledby="skin-title">
+        <div class="card-top"><span class="num">02</span><h2 id="skin-title">造型衣柜与换肤</h2></div>
+        <p class="fine">四款皮肤全部免费。点选下方头像或下拉框，保存后在新的网页生效；游戏里按 T 只对当前页面临时切换。</p>
+        <div id="skinStage" class="skin-stage" aria-label="四款可用皮肤">
+          <button type="button" class="skin-item" data-skin="black" title="黑猫 · 经典款"><img src="icons/skin-black.png" alt="黑猫 · 经典款"></button>
+          <button type="button" class="skin-item" data-skin="orange" title="橘猫"><img src="icons/skin-orange.png" alt="橘猫"></button>
+          <button type="button" class="skin-item" data-skin="white" title="白猫"><img src="icons/skin-white.png" alt="白猫"></button>
+          <button type="button" class="skin-item" data-skin="tuxedo" title="奶牛猫"><img src="icons/skin-tuxedo.png" alt="奶牛猫"></button>
+        </div>
+        <label for="skin">我的默认猫咪</label>
+        <div class="field-row">
+          <select id="skin" aria-label="选择默认猫咪皮肤">
+            <option value="black">黑猫 · 经典款</option><option value="orange">橘猫 · 活力满满</option><option value="white">白猫 · 软乎乎</option><option value="tuxedo">奶牛猫 · 小绅士</option>
+          </select>
+          <button id="saveSkin" class="btn gold" type="button">保存皮肤</button>
+        </div>
+        <p class="fine">皮肤偏好保存在这台浏览器，扩展升级也不会清掉。</p>
+      </section>
+
+      <section class="card" aria-labelledby="feel-title">
+        <div class="card-top"><span class="num">03</span><h2 id="feel-title">给猫猫调个手感</h2></div>
+        <p class="fine">开关立即保存，新打开的网页也会沿用。音效默认关闭；减少动态会收起拖尾、残影、粒子和尾巴摆动，但猫的移动与落脚不受影响。</p>
+        <div class="toggles" aria-label="猫猫手感设置">
           <label class="switch" for="soundToggle"><input id="soundToggle" type="checkbox" role="switch"><span class="track" aria-hidden="true"></span><span>游戏音效</span><kbd>M</kbd></label>
           <label class="switch" for="calmToggle"><input id="calmToggle" type="checkbox" role="switch"><span class="track" aria-hidden="true"></span><span>减少动态</span></label>
         </div>
-      </div>
-    </section>
-
-    <div class="zone-divider"><div class="zone-title"><span class="tier-flag pro">PRO</span> 以下全部是 Pro 专属内容<small>需要一枚本机 CAT2- 全权限口令；一次解锁，永久有效，不限设备与激活次数，不登录、不联网复核。</small></div></div>
-    <div class="pro-zone" id="proZone">
-    <div class="cols">
-      <section class="card" aria-labelledby="account-title">
-        <div class="card-top"><span class="num">02</span><h2 id="account-title">无需登录 · 本机激活</h2></div>
-        <p>购买后，爱发电会自动私信一枚 <b>CAT2- 全权限口令</b>。整段复制到下面，点一下即可永久解锁全部玩法。</p>
-        <input id="passInput" class="pass-input" placeholder="粘贴 CAT2- 完整激活口令" autocomplete="off" spellcheck="false" aria-label="全权限激活口令">
-        <div class="actions"><button id="activatePass" class="btn gold" type="button">一键激活全部玩法</button></div>
-        <p class="fine"><b>一枚口令，不限设备、不限激活次数、永久有效。</b>纯离线验签：不注册、不收邮箱或手机号、不上传口令、不需要联网复核。口令是通用授权凭证，请勿公开分享；卸载重装、换浏览器或换电脑都能再次激活。</p>
-      </section>
-
-      <section class="card" aria-labelledby="skin-title">
-        <div class="card-top"><span class="num">PRO</span><h2 id="skin-title">造型衣柜与换肤</h2><span class="tier-pill pro">PRO 专属</span></div>
-        <p>黑猫是所有人的免费经典款；<b>橘猫、白猫、奶牛猫是 Pro 专属</b>。解锁后可在下面保存偏好，或在游戏里按 <kbd>T</kbd> 随时轮换。</p>
-        <label for="skin">我的猫咪</label>
-        <div id="skinStage" class="skin-stage" aria-hidden="true">
-          <span class="skin-item"><img data-skin="black" data-tier="free" src="icons/skin-black.png" alt="黑猫 · 免费"></span>
-          <span class="skin-item"><img data-skin="orange" data-tier="pro" src="icons/skin-orange.png" alt="橘猫 · Pro"><span class="skin-lock">PRO</span></span>
-          <span class="skin-item"><img data-skin="white" data-tier="pro" src="icons/skin-white.png" alt="白猫 · Pro"><span class="skin-lock">PRO</span></span>
-          <span class="skin-item"><img data-skin="tuxedo" data-tier="pro" src="icons/skin-tuxedo.png" alt="奶牛猫 · Pro"><span class="skin-lock">PRO</span></span>
-        </div>
-        <div class="field-row">
-          <select id="skin" aria-label="选择猫咪皮肤">
-            <option value="black">黑猫 · 经典款</option>
-            <option value="orange">橘猫 · Pro</option>
-            <option value="white">白猫 · Pro</option>
-            <option value="tuxedo">奶牛猫 · Pro</option>
-          </select>
-          <button id="saveSkin" class="btn" type="button">保存皮肤</button>
-        </div>
-        <p class="fine">保存后在新打开的网页生效；游戏内切换只对当前页面临时生效。</p>
+        <p class="fine" style="margin-top:14px">小提示：回到任意网页，点右下角猫尾巴或工具栏猫图标即可开始。猫在屏幕上时，游戏按键只属于猫；退出后键盘立刻恢复原样。</p>
       </section>
     </div>
 
-    <section class="card pro" id="proTitle" aria-labelledby="pro-title">
-      <div class="card-top"><span class="num">PRO</span><h2 id="pro-title">解锁全部 Pro 专属内容</h2><span class="tier-pill pro">PRO 专属</span></div>
-      <div class="pricebar"><span class="price"><small>¥</small>1.00</span><span class="price-note">一次买断 · 不是订阅</span></div>
-      <ul class="perks">
-        <li><b><span class="pro-mark">PRO</span>三款额外皮肤</b><span>橘猫、白猫、奶牛猫，按 T 切换。</span></li>
-        <li><b><span class="pro-mark">PRO</span>彩虹拖尾</b><span>每一次奔跑，都留下一串彩色像素。</span></li>
-        <li><b><span class="pro-mark">PRO</span>小鱼干挑战</b><span>按 F 限时吃掉 5 根小鱼干，刷新本机个人纪录。</span></li>
-      </ul>
-      <ol class="steps">
-        <li><b>去爱发电购买</b><span>点下方按钮付款，系统会自动私信一枚 CAT2- 全权限口令。</span></li>
-        <li><b>复制口令到本页</b><span>回到这个页面，把口令粘贴到上方「无需登录 · 本机激活」，点一下按钮。</span></li>
-        <li><b>立刻解锁全部玩法</b><span>本地离线验证签名，不需要邮箱、账号或云同步；成功后会立刻开放所有玩法。</span></li>
-      </ol>
-      <div class="actions">
-        <a id="buy" class="btn gold big" href="https://ifdian.net/item/6acb250c015811f2862752540083324c" target="_blank" rel="noopener noreferrer">去爱发电购买 ¥1.00 ↗</a>
-        <button id="goUnlock" class="btn big" type="button">我已有口令 · 去上方粘贴</button>
-      </div>
-      <p class="foot">付款与自动发码由爱发电平台提供，商品仍为同一个 ¥1.00 一次买断。购买前请确认商品页说明；已付款但没收到口令，请先查看爱发电私信 / 自动回复，仍未收到可联系作者处理。付款后只需粘贴一次口令，不需登录。</p>
-    </section>
-
     <section class="card" aria-labelledby="board-title">
       <div class="board-head">
-        <div class="card-top"><span class="num">03</span><h2 id="board-title">我的个人榜</h2></div>
-        <span class="chip">仅保存在本机</span>
+        <div class="card-top"><span class="num">04</span><h2 id="board-title">我的个人榜</h2><span class="pill">仅保存在本机</span></div>
       </div>
-      <p>只显示这台浏览器里的小鱼干挑战纪录，不联网、不公开、不与其他玩家排名。你的成绩不会离开本机。</p>
-      <ol id="list" class="leaders"><li class="empty">暂无成绩</li></ol>
+      <p class="fine">只显示这台浏览器里的小鱼干挑战纪录，不联网、不公开、不与其他玩家排名。你的成绩不会离开本机。</p>
+      <ol id="list" class="leaders"><li class="empty">暂无成绩 · 回到网页按 F 开始小鱼干挑战</li></ol>
+      <div class="field-row" style="margin-top:12px">
+        <label for="playerName" style="margin:0">下局昵称</label>
+        <input id="playerName" type="text" maxlength="10" placeholder="黑猫" autocomplete="off" spellcheck="false" style="max-width:150px">
+        <button id="saveName" class="btn ghost" type="button">保存昵称</button>
+        <button id="clearScores" class="btn ghost" type="button">清空本机成绩</button>
+      </div>
     </section>
 
-    <section class="card legacy" aria-label="旧版离线激活">
-      <details>
-        <summary>旧版设备离线码（老用户保留，不需要登录）</summary>
-        <div class="legacy-body">
-          <p class="fine">给已经持有一对一设备绑定离线码的老用户保留。现在的新口令请用上方 CAT2- 全权限激活框。</p>
-          <input readonly id="device" aria-label="安装编号" placeholder="本机安装编号">
-          <input id="code" placeholder="粘贴旧版离线激活码" maxlength="100" autocomplete="off" spellcheck="false" aria-label="旧版离线激活码">
-          <button id="activate" class="btn" type="button">验证离线码</button>
-        </div>
-      </details>
+    <section class="card star-box" aria-labelledby="star-title">
+      <div class="star-copy">
+        <div class="card-top"><span class="num">☆</span><h2 id="star-title">喜欢这只猫？去 GitHub 点颗 Star 吧</h2></div>
+        <p class="fine">完全自愿的支持方式。Star 不会解锁任何东西——因为所有功能已经免费开放；点个 Star 只是让更多人遇见这只小猫。</p>
+      </div>
+      <div class="actions"><a id="starBtn" class="btn star" href="https://github.com/mouyansuanyan/pixel-cat-run" target="_blank" rel="noopener noreferrer">☆ 去 GitHub 点 Star</a><a id="repoBtn" class="btn ghost" href="https://github.com/mouyansuanyan/pixel-cat-run" target="_blank" rel="noopener noreferrer">查看源码</a></div>
     </section>
+
+    <details>
+      <summary>隐私与本机数据说明</summary>
+      <p class="fine">扩展只使用浏览器 storage 保存你的皮肤偏好、音效/减少动态设置、昵称与成绩，以及每个新版本的一次性更新提示状态。没有账号、支付、激活、广告、统计或上传。网页文字只在本地读取用于生成游戏落脚点，不截屏、不发送。你可以在本页「我的个人榜」里清空本机成绩。</p>
+    </details>
   </main>
 
-  </div>
- <footer>像素黑猫跑酷 · <span id="footVer">v2.13.0</span> · 纯浏览器跑酷，免费入门 / Pro 专属装扮与挑战，一次买断不限设备与激活次数</footer>
+  <footer>像素黑猫跑酷 · <span id="footVer">v2.14.0</span> · 纯浏览器跑酷 · 所有玩法永久免费</footer>
 </div>
-<script src="config.js"></script>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="unlock.js"></script>
 </body>
 </html>

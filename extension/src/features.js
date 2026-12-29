@@ -1,5 +1,5 @@
 /* 像素黑猫 · 功能注册表
- * 免费功能直接可用；付费功能（tier: 'pro'）需要 PC.license.isPro() 为真才会 setup。
+ * 2.14.0 起所有功能免费开放，没有付费门控。
  * 加新功能 = 在这里 register 一条，核心引擎不用改。
  */
 (() => {
@@ -19,7 +19,6 @@
 
     setup(f) {
       if (this.active[f.id]) return;
-      if (f.tier === 'pro' && !PC.license.isPro()) return;
       try {
         const off = f.setup ? f.setup(PC) : null;
         this.active[f.id] = { feature: f, off: [].concat(off || []).filter(Boolean) };
@@ -43,31 +42,19 @@
 
     init() {
       this.list.forEach((f) => this.setup(f));
-    },
-
-    // 授权变化时重挂付费功能
-    refresh() {
-      this.list.forEach((f) => {
-        if (f.tier !== 'pro') return;
-        this.teardown(f.id);
-        this.setup(f);
-      });
     }
   };
   PC.features = registry;
-  PC.on('license:change', () => registry.refresh());
 
-  // ---------------- 免费功能 ----------------
-  registry.register({ id: 'platforms:text', tier: 'free', name: '文字行当平台' });
-  registry.register({ id: 'platforms:border', tier: 'free', name: '边框线当平台' });
-  registry.register({ id: 'double-jump', tier: 'free', name: '二段跳' });
-  registry.register({ id: 'dash', tier: 'free', name: '冲刺（Shift / K）' });
-  registry.register({ id: 'dust', tier: 'free', name: '落地尘土' });
+  // ---------------- 全部免费功能 ----------------
+  registry.register({ id: 'platforms:text', name: '文字行当平台' });
+  registry.register({ id: 'platforms:border', name: '边框线当平台' });
+  registry.register({ id: 'double-jump', name: '二段跳' });
+  registry.register({ id: 'dash', name: '冲刺（Shift / K）' });
+  registry.register({ id: 'dust', name: '落地尘土' });
 
-  // ---------------- 付费功能（示例，改成你的收费点） ----------------
   registry.register({
     id: 'rainbow-trail',
-    tier: 'pro',
     name: '彩虹拖尾',
     setup() {
       const colors = ['#ff5d5d', '#ffb03b', '#ffe45c', '#5fe08a', '#5cc8ff', '#b58cff'];
@@ -106,7 +93,6 @@
 
   registry.register({
     id: 'skins',
-    tier: 'pro',
     name: '更多皮肤（按 T 切换）',
     setup() {
   PC.sprites.define('orange', {
@@ -124,7 +110,7 @@
     eye: '#8be36b', eyeShade: '#45b65a', pupil: '#14141a', white: '#ffffff', nose: '#ff8fa3', earInner: '#b85c74',
     whisker: '#d8d8e2', paw: '#f4f4f6', tailTip: '#f4f4f6', tuft: '#f4f4f6', muzzle: '#f4f4f6', outline: 'rgba(255,244,226,.94)'
   });
-      if(globalThis.chrome?.storage?.local)chrome.storage.local.get('preferredCat').then(({preferredCat})=>{if(PC.license.isPro() && ['black','white','orange','tuxedo'].includes(preferredCat))PC.sprites.use(preferredCat)});
+      if(globalThis.chrome?.storage?.local)chrome.storage.local.get('preferredCat').then(({preferredCat})=>{if(['black','white','orange','tuxedo'].includes(preferredCat))PC.sprites.use(preferredCat)});
       const order = [
         ['black', '黑猫'],
         ['orange', '橘猫'],

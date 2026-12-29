@@ -18,7 +18,7 @@
    panel.hidden=false;panel.replaceChildren();
    action('关闭',()=>panel.hidden=true).style.float='right';
    node('b','font-size:17px;color:#ffe483','五鱼速吃 · 我的记录',panel);
-   node('div','font-size:12px;margin:7px 0;padding:6px 8px;border-radius:7px;line-height:1.6;'+(P.license.isPro()?'color:#b9f5df;background:#1f5c4d55;border:1px solid #69d2b155':'color:#ffe6a3;background:#6b4b1e55;border:1px solid #ffd86b66'),!store?'试玩模式 · 记录只保存在当前页面':P.license.isPro()?'PRO 已解锁 · F 开局 / T 换肤 · 成绩只保存在本机':'🔒 PRO 专属未解锁 · 小鱼干挑战需要本机全权限口令，免费版只能基础跑酷',panel);
+   node('div','font-size:12px;margin:7px 0;padding:6px 8px;border-radius:7px;line-height:1.6;color:#b9f5df;background:#1f5c4d55;border:1px solid #69d2b155',!store?'试玩模式 · 记录只保存在当前页面':'全部免费开放 · F 小鱼干挑战 / T 换肤 · 成绩只保存在本机',panel);
    const list=node('div','margin-top:10px','',panel);
    try{
     const {player,scores}=await read();if(seq!==boardSeq||panel.hidden||!list.isConnected)return;
@@ -36,7 +36,6 @@
  hit.style.left=hit.style.top='0';
  function stop(){round=null;clearTimeout(timeout);hud.hidden=true}
  P.on('mode:reset',()=>{stop();hit.hidden=panel.hidden=true});
- P.on('license:change',()=>{if(!P.license.isPro())stop();if(!panel.hidden)board()});
  // 从脚下出发，只连双向可跳的短边；长平台沿线设多个采样点。
  function spawn(){
    P.scan();const x=c.x+30,y=c.y+70,points=[];
@@ -64,7 +63,7 @@
    if(!c.onGround){ui.toast('落地后再按 F 开始');return}
    loading=true;
    try{
-     const {player}=await read();if(!S.playing||S.hidden||!P.license.isPro())return;
+      const {player}=await read();if(!S.playing||S.hidden)return;
      const fish=spawn();if(fish.length<5){ui.toast('可达位置不足，换到文字多的区域再试');return}
       stop();panel.hidden=true;hud.hidden=false;round={fish,player,start:performance.now(),combo:0,lastCatch:0};
    }catch{ui.toast('无法读取玩家信息')}finally{loading=false}
@@ -74,10 +73,6 @@
    if(e.code==='KeyR')stop();
    if(!['KeyF','KeyT'].includes(e.code))return false;
    if(e.repeat)return true;
-   if(!P.license.isPro()){
-     ui.toast(e.code==='KeyF'?'🔒 小鱼干挑战是 Pro 专属内容，点工具栏猫咪图标查看解锁':'🔒 橘猫、白猫、奶牛猫是 Pro 专属皮肤，免费版使用经典黑猫');
-     board();return true
-   }
    if(e.code==='KeyF'){start();return true}return false;
  });
  async function finish(name,ms){

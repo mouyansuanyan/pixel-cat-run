@@ -64,7 +64,7 @@
 
   const hint = document.createElement('div');
   hint.id = 'pc-hint';
-  hint.textContent = 'A/D 走 · W 跳(可二段) · Shift 冲刺 · S 下穿 · R 重生 · G 平台 · H 隐藏 · Esc 退出 · M 音效 · 右键尾巴看榜 · 字幕/弹幕可踩 ｜ PRO专属：F 小鱼干挑战 · T 换肤';
+  hint.textContent = 'A/D 走 · W 跳(可二段) · Shift 冲刺 · S 下穿 · R 重生 · G 平台 · H 隐藏 · Esc 退出 · M 音效 · 右键尾巴看榜 · 字幕/弹幕可踩 ｜ F 小鱼干挑战 · T 换肤';
   hint.style.cssText = [
     'position:fixed', 'left:16px', 'bottom:16px', 'padding:8px 14px',
     'font:600 12px/1.55 ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace',
@@ -95,7 +95,7 @@
     'opacity:0', 'transform:translateX(6px)', 'transition:opacity .35s ease,transform .35s ease'
   ].join(';');
 
-  // 版本更新提醒：每个新版本只展示一次；本机授权与偏好由扩展 storage 原样保留。
+  // 版本更新提醒：每个新版本只展示一次；皮肤偏好、设置与成绩由扩展 storage 原样保留。
   const updateCard = document.createElement('div');
   updateCard.id = 'pc-update-notice';
   updateCard.setAttribute('role', 'status');
@@ -163,7 +163,7 @@
   updateClose.addEventListener('click', hideUpdateNotice);
   updateOpen.addEventListener('click', () => {
     hideUpdateNotice();
-    if (globalThis.chrome?.runtime?.sendMessage) chrome.runtime.sendMessage({ type: 'open-license' }).catch(() => {});
+    if (globalThis.chrome?.runtime?.sendMessage) chrome.runtime.sendMessage({ type: 'open-passport' }).catch(() => {});
   });
 
   PC.ui = {
@@ -191,9 +191,7 @@
         tip.style.transform = 'translateX(6px)';
         clearTimeout(tipTimer);
         updateTitle.textContent = '喵更新啦！v' + notice.to + ' 已就绪';
-        updateBody.textContent = notice.pro
-          ? '你的 Pro 会员状态已原样保留，皮肤和本机成绩也都在。点开看看这次升级了什么。'
-          : '新版本已就绪，点开看看这次升级了什么。本机设置和已有记录会原样保留。';
+        updateBody.textContent = '所有玩法继续免费开放，你的皮肤、设置和本机成绩也都原样保留。点开看看这次升级了什么。';
         updateCard.style.pointerEvents = 'auto';
         updateCard.style.opacity = '1';
         updateCard.style.transform = 'translateY(0)';
@@ -209,7 +207,7 @@
       ctx.imageSmoothingEnabled = false;
     },
 
-    // 额外按键（付费功能用），返回 true 表示已处理
+    // 额外按键，返回 true 表示已处理
     onKey(fn) {
       keyHandlers.push(fn);
       return () => {

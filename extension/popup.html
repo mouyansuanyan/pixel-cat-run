@@ -8,34 +8,34 @@
 <style>
   :root{--bg:#15131f;--ink:#f8f2e7;--muted:#beb6d1;--gold:#ffd86b;--mint:#7ee0b8;--line:#49425f}
   *{box-sizing:border-box}
-  body{width:330px;margin:0;color:var(--ink);font:13px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:radial-gradient(260px 160px at 100% 0,rgba(255,216,107,.17),transparent 70%),radial-gradient(220px 140px at 0 100%,rgba(119,190,255,.11),transparent 70%),var(--bg)}
+  body{width:340px;margin:0;color:var(--ink);font:13px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:radial-gradient(260px 160px at 100% 0,rgba(255,216,107,.17),transparent 70%),radial-gradient(220px 140px at 0 100%,rgba(119,190,255,.11),transparent 70%),var(--bg)}
   .wrap{padding:17px}
   .top{display:flex;align-items:center;gap:10px}
   .logo{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;border:1px solid var(--line);background:linear-gradient(145deg,#302b46,#1b1929);font-size:24px}
   .title{flex:1;font-size:15px;font-weight:800}
-  .tier{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:850;letter-spacing:.08em;border:1px solid #655e7e;color:#d9d1eb;background:#2a253a}
-  .tier.pro{color:#2b2131;background:linear-gradient(180deg,#ffe596,#ffd25d);border-color:#fff0b5;box-shadow:0 0 14px rgba(255,208,91,.22)}
+  .tier{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:850;letter-spacing:.08em;border:1px solid #b6f5df;color:#0e3429;background:linear-gradient(180deg,#a5f4d6,#7ee0b8);box-shadow:0 0 14px rgba(126,224,184,.15)}
   h1{font-size:18px;line-height:1.35;margin:13px 0 4px}
   .lead{margin:0 0 11px;color:var(--muted)}
-  .status{min-height:38px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(13,12,22,.45);color:#e9e1f5;font-size:12px;margin-bottom:11px}
-  .status.pro{border-color:rgba(126,224,184,.45);background:rgba(126,224,184,.08);color:#d6ffee}
-  .btn{width:100%;min-height:42px;margin-top:8px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#2c273e;color:#f4eefc;font:700 13.5px/1.4 system-ui,-apple-system,"Microsoft YaHei",sans-serif;cursor:pointer}
+  .status{min-height:38px;padding:9px 11px;border:1px solid rgba(126,224,184,.45);border-radius:11px;background:rgba(126,224,184,.08);color:#d6ffee;font-size:12px;margin-bottom:11px}
+  .btn{display:block;width:100%;min-height:42px;margin-top:8px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#2c273e;color:#f4eefc;font:700 13.5px/1.4 system-ui,-apple-system,"Microsoft YaHei",sans-serif;cursor:pointer;text-decoration:none;text-align:center}
   .btn:hover{border-color:#746a95;background:#37314e}
   .btn.primary{border-color:#ffe8a1;background:linear-gradient(180deg,#ffe596,#ffd25d);color:#292035;box-shadow:0 7px 20px rgba(255,200,80,.16)}
   .btn.primary:hover{background:linear-gradient(180deg,#ffecb0,#ffdc79)}
+  .btn.star{border-color:rgba(255,216,107,.36);color:#ffe8a6;background:rgba(255,216,107,.06);font-weight:650}
   .fine{margin:10px 0 0;color:#978fab;font-size:11px;line-height:1.55}
-  button:focus-visible{outline:3px solid #7ad9ff;outline-offset:2px}
+  button:focus-visible,a:focus-visible{outline:3px solid #7ad9ff;outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="logo" aria-hidden="true">🐈‍⬛</div><div class="title">像素黑猫跑酷</div><span id="tier" class="tier">检查中</span></div>
-  <h1 id="headline">网页跑酷 · 随时开跑</h1>
-  <p id="lead" class="lead">正在读取本机授权…</p>
-  <div id="status" class="status" role="status" aria-live="polite">正在检查…</div>
+  <div class="top"><div class="logo" aria-hidden="true">🐈‍⬛</div><div class="title">像素黑猫跑酷</div><span id="tier" class="tier">全部免费</span></div>
+  <h1 id="headline">网页跑酷 · 所有玩法免费开放</h1>
+  <p id="lead" class="lead">没有付费版、没有内购，也不用激活码。打开网页就可以带着猫一起跑。</p>
+  <div id="status" class="status" role="status" aria-live="polite">● 四款皮肤 · 彩虹拖尾 · 小鱼干挑战 · F 开局 / T 换肤 · 右键尾巴看本机纪录</div>
   <button id="playBtn" class="btn primary" type="button">▶ 在网页里玩 · 开始 / 停止</button>
-  <button id="optionsBtn" class="btn" type="button">打开猫咪护照 · 查看 Free / Pro</button>
-  <p id="fine" class="fine">纯浏览器游玩，轻巧不打扰。网页基础跑酷免费；三款额外皮肤、彩虹拖尾和小鱼干挑战属于 Pro，一次买断永久有效，不限设备、不限激活次数。猫在屏幕上时，游戏按键只控制猫；隐藏或退出后立即还给视频网页。</p>
+  <button id="optionsBtn" class="btn" type="button">打开猫咪护照 · 皮肤 / 设置 / 个人榜</button>
+  <button id="starBtn" class="btn star" type="button">☆ 喜欢就去 GitHub 点个 Star（自愿支持）</button>
+  <p id="fine" class="fine">所有功能都免费，GitHub Star 只是可选的支持方式，不影响任何功能。纯浏览器游玩，轻巧不打扰；猫在屏幕上时游戏按键只控制猫，隐藏或退出后立即还给视频网页。</p>
 </div>
 <script src="popup.js"></script>
 </body>

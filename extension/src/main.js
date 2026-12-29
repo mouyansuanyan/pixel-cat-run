@@ -71,10 +71,8 @@
 
   // ---------------- 启动 ----------------
   PC.ui.init();
-  PC.license.init(() => {
-    PC.features.init();
-    PC.ui.sync();
-  });
+  PC.features.init();
+  PC.ui.sync();
 
   if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
     chrome.runtime.onMessage.addListener((msg) => {
